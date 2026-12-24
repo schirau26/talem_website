@@ -1,0 +1,23 @@
+---
+# Deploy the Talem Junior School website to the live cPanel site.
+# cPanel Git Version Control reads this file from the repository root.
+# Files are listed one by one so .git and CHANGES.md are never copied.
+# If this domain is an addon or parked domain, change DEPLOYPATH
+# to that domain's document root.
+
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html
+    - /bin/mkdir -p $DEPLOYPATH/css $DEPLOYPATH/js $DEPLOYPATH/images $DEPLOYPATH/documents
+    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp about.html $DEPLOYPATH
+    - /bin/cp programmes.html $DEPLOYPATH
+    - /bin/cp gallery.html $DEPLOYPATH
+    - /bin/cp events.html $DEPLOYPATH
+    - /bin/cp registration.html $DEPLOYPATH
+    - /bin/cp contact.html $DEPLOYPATH
+    - /bin/cp send-enquiry.php $DEPLOYPATH
+    - /bin/cp -R css/. $DEPLOYPATH/css/
+    - /bin/cp -R js/. $DEPLOYPATH/js/
+    - /bin/cp -R images/. $DEPLOYPATH/images/
+    - /bin/cp -R documents/. $DEPLOYPATH/documents/

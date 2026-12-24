@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Contact Talem Junior School in Oshikango for enrolment, visits, and programme questions."
+    />
+    <title>Contact | Talem Junior School</title>
+    <link rel="icon" type="image/png" href="images/talem-logo-white.png" />
+    <link rel="stylesheet" href="css/styles.css?v=gallery-lightbox-nav" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__logo"
+            src="images/talem-logo-white.png"
+            alt="Talem Junior School logo"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Talem Junior School</span>
+            <span class="brand__tag">Building talents through education</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="siteNav" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="events.html">Events</a>
+          <a href="registration.html">Registration</a>
+          <a class="button button--small" href="contact.html" aria-current="page">Contact Us</a>
+      
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section
+        class="page-banner page-banner--photo"
+        style="background-image: url('images/webpages/contact/school-front.jpg')"
+      >
+        <div class="wrap">
+          <p class="eyebrow eyebrow--light">Contact</p>
+          <h1>Talk to the school</h1>
+          <p>
+            Send an enquiry or visit Talem Junior School at B1 Dragon City,
+            Main Road, Oshikango.
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="wrap contact-layout">
+          <div>
+            <p class="eyebrow">Send a message</p>
+            <h2>Enquiry</h2>
+            <p>
+              Send an enquiry to the school office. You can also call or email
+              if you need a faster reply.
+            </p>
+
+            <form
+              class="contact-form"
+              id="contactForm"
+              action="send-enquiry.php"
+              method="post"
+              novalidate
+            >
+              <div class="hp-field" aria-hidden="true">
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    name="website"
+                    id="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+
+              <label>
+                Parent or guardian name
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="nameError"></span>
+              </label>
+
+              <label>
+                Email
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field-error" id="emailError"></span>
+              </label>
+
+              <label>
+                Phone
+                <input
+                  type="tel"
+                  name="phone"
+                  id="phone"
+                  autocomplete="tel"
+                  required
+                />
+                <span class="field-error" id="phoneError"></span>
+              </label>
+
+              <label>
+                Programme
+                <select name="childAge" id="childAge" required>
+                  <option value="">Choose a programme</option>
+                  <option value="nursery">Nursery, ages 0–2</option>
+                  <option value="kindergarten">Kindergarten, ages 2–4</option>
+                  <option value="preschool">Pre-school, ages 5–6</option>
+                  <option value="literacy">English literacy tutorials</option>
+                </select>
+                <span class="field-error" id="childAgeError"></span>
+              </label>
+
+              <label>
+                Message
+                <textarea
+                  name="message"
+                  id="message"
+                  rows="5"
+                  required
+                ></textarea>
+                <span class="field-error" id="messageError"></span>
+              </label>
+
+              <button class="button" type="submit">Send message</button>
+              <p class="form-success" id="formSuccess" hidden>
+                Thank you. Your enquiry has been sent to the school office.
+              </p>
+              <p class="form-error" id="formError" hidden>
+                The enquiry could not be sent. Please call or email the school.
+              </p>
+            </form>
+          </div>
+
+          <aside class="contact-aside">
+            <h2>School details</h2>
+            <p>
+              <strong>Address</strong><br />
+              B1 Dragon City, Main Road<br />
+              Oshikango, Ohangwena Region, Namibia
+            </p>
+            <p>
+              <strong>Postal address</strong><br />
+              P. O. Box 2418, Oshikango, Namibia
+            </p>
+            <p><strong>Primary contact</strong><br />Mr. Takesure Chirau, Administrator</p>
+            <p><strong>Cell</strong><br />+264 81 398 0494</p>
+            <p><strong>Email</strong><br />info@talemorg.co.za</p>
+            <p>
+              <strong>Hours</strong><br />
+              08:00 hrs - 17:00 hrs
+            </p>
+            <p>
+              <strong>ECD registration</strong><br />
+              008/MGOH/0.11OSHIKA/TPDC/13/13
+            </p>
+            <p><strong>NGO registration</strong><br />WO448</p>
+
+            <p>
+              <strong>Map location</strong><br />
+              -17.409213, 15.886911
+            </p>
+            <iframe
+              class="map-frame"
+              title="Map of Talem Junior School at -17.409213, 15.886911"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=-17.409213,15.886911&amp;z=17&amp;output=embed"
+            ></iframe>
+            <p class="map-link">
+              <a
+                href="https://www.google.com/maps?q=-17.409213,15.886911"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open this pin in Google Maps
+              </a>
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__grid">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__logo"
+            src="images/talem-logo-white.png"
+            alt="Talem Junior School logo"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Talem Junior School</span>
+            <span class="brand__tag">Building talents through education</span>
+          </span>
+        </a>
+        <div>
+          <h2>Visit</h2>
+          <p>B1 Dragon City, Main Road</p>
+          <p>Oshikango, Ohangwena Region</p>
+          <p>P. O. Box 2418, Oshikango, Namibia</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <p>Cell: +264 81 398 0494</p>
+          <p>Email: info@talemorg.co.za</p>
+        </div>
+        <div>
+          <h2>Registration Number</h2>
+          <p>School: 008/MGOH/0.11OSHIKA/TPDC/13/13</p>
+          <p>NGO: WO448</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js?v=gallery-lightbox-nav"></script>
+    <script src="js/main.js?v=gallery-lightbox-nav"></script>
+  </body>
+</html>

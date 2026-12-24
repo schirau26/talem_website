@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Talem Junior School is a registered Early Childhood Development centre in Oshikango, Namibia, offering nursery, kindergarten, and pre-school."
+    />
+    <title>Home | Talem Junior School</title>
+    <link rel="icon" type="image/png" href="images/talem-logo-white.png" />
+    <link rel="stylesheet" href="css/styles.css?v=gallery-lightbox-nav" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__logo"
+            src="images/talem-logo-white.png"
+            alt="Talem Junior School logo"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Talem Junior School</span>
+            <span class="brand__tag">Building talents through education</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="siteNav" aria-label="Main">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="events.html">Events</a>
+          <a href="registration.html">Registration</a>
+          <a class="button button--small" href="contact.html">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Home image slider. Slides come from js/data.js. -->
+      <section
+        class="hero-slider"
+        id="heroSlider"
+        aria-roledescription="carousel"
+        aria-label="School highlights"
+      >
+        <div class="hero-slider__track" id="heroTrack"></div>
+        <button
+          class="hero-slider__arrow hero-slider__arrow--prev"
+          id="heroPrev"
+          type="button"
+          aria-label="Previous slide"
+        >
+          ‹
+        </button>
+        <button
+          class="hero-slider__arrow hero-slider__arrow--next"
+          id="heroNext"
+          type="button"
+          aria-label="Next slide"
+        >
+          ›
+        </button>
+        <div class="hero-slider__dots" id="heroDots" role="tablist"></div>
+      </section>
+
+      <section class="section reveal">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Our school</p>
+            <h2>A registered ECD centre in Oshikango</h2>
+            <p>
+              Talem Junior School was established in January 2013 and registered
+              in 2014 by the Ministry of Gender Equality and Child Welfare. The
+              school is governed by Talem Organisation for Vulnerable Children
+              (TOFVC).
+            </p>
+            <p>
+              We provide a safe and supportive learning environment for young
+              children in Ohangwena Region, with nursery, kindergarten,
+              pre-school, and English literacy support.
+            </p>
+            <a class="button" href="about.html">Read about us</a>
+          </div>
+          <img
+            class="split__image"
+            src="images/webpages/index/class-group-teacher.jpg"
+            alt="Talem Junior School class photo with children in uniform and their teacher"
+          />
+        </div>
+      </section>
+
+      <section class="section section--tint reveal">
+        <div class="wrap">
+          <p class="eyebrow">At a glance</p>
+          <h2>Serving young learners since 2013</h2>
+          <div class="stats">
+            <article class="stat">
+              <strong>2013</strong>
+              <span>Year the school opened</span>
+            </article>
+            <article class="stat">
+              <strong>65</strong>
+              <span>Children currently enrolled</span>
+            </article>
+            <article class="stat">
+              <strong>3</strong>
+              <span>Age-group programmes</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--navy reveal">
+        <div class="wrap">
+          <p class="eyebrow eyebrow--light">Programmes</p>
+          <h2>Nursery, ECD, and pre-primary</h2>
+          <div class="card-grid card-grid--3">
+            <article class="card card--photo">
+              <img
+                src="images/webpages/index/easter-toddler.jpg"
+                alt="A toddler playing with a shape-sorting toy in the classroom"
+              />
+              <div class="card__body">
+                <h3>Nursery</h3>
+                <p class="card__meta">Ages 0–2</p>
+                <p>
+                  Early care, stimulation, and gentle routines for the youngest
+                  children.
+                </p>
+              </div>
+            </article>
+            <article class="card card--photo">
+              <img
+                src="images/webpages/index/easter-beads.jpg"
+                alt="A child threading colourful beads at a classroom table"
+              />
+              <div class="card__body">
+                <h3>Early Childhood Development</h3>
+                <p class="card__meta">Ages 2–4</p>
+                <p>
+                  Play, language, songs, and first classroom friendships in a
+                  caring setting.
+                </p>
+              </div>
+            </article>
+            <article class="card card--photo">
+              <img
+                src="images/webpages/index/classroom-colouring.jpg"
+                alt="Pre-school children colouring at classroom tables"
+              />
+              <div class="card__body">
+                <h3>Pre-primary</h3>
+                <p class="card__meta">Ages 5–6</p>
+                <p>
+                  Early literacy, numeracy, and routines that prepare children
+                  for primary school.
+                </p>
+              </div>
+            </article>
+          </div>
+          <p class="section-follow">
+            <a class="button" href="programmes.html">See all programmes</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="wrap">
+          <p class="eyebrow">Why families choose us</p>
+          <h2>Care, learning, and community</h2>
+          <div class="card-grid card-grid--3">
+            <article class="card">
+              <h3>Registered and governed</h3>
+              <p>
+                The school is a registered ECD centre under MGECW and operates
+                under TOFVC, with a Board of Management and a Parents Committee.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Integrated early childhood care</h3>
+              <p>
+                Learning is supported by child protection, nutrition guidance,
+                early stimulation, and community outreach.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Inclusive enrolment</h3>
+              <p>
+                Children are welcomed regardless of status, tribe, or origin.
+                Orphans and vulnerable children can receive fully free places.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tint reveal">
+        <div class="wrap">
+          <blockquote class="quote">
+            “To transform the hopeless and helpless young generation into
+            formidable future leaders.”
+            <cite>Vision of Talem Junior School</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">School life</p>
+              <h2>Recent activities</h2>
+            </div>
+            <a class="text-link" href="events.html">See all events</a>
+          </div>
+          <div class="event-list" id="homeEvents"></div>
+        </div>
+      </section>
+
+      <section class="cta reveal">
+        <div class="wrap cta__inner">
+          <div>
+            <h2>Visit Talem Junior School in Oshikango</h2>
+            <p>
+              Download the 2027 forms, or contact the school for enrolment, a
+              visit, or questions about nursery, kindergarten, and pre-school.
+            </p>
+          </div>
+          <div class="cta__actions">
+            <a class="button" href="registration.html">Registration forms</a>
+            <a class="button button--ghost" href="contact.html">Contact us</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxCaption"
+    >
+      <button class="lightbox__close" id="lightboxClose" type="button">
+        Close
+      </button>
+      <img class="lightbox__image" id="lightboxImage" alt="" />
+      <p class="lightbox__caption" id="lightboxCaption"></p>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__grid">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__logo"
+            src="images/talem-logo-white.png"
+            alt="Talem Junior School logo"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Talem Junior School</span>
+            <span class="brand__tag">Building talents through education</span>
+          </span>
+        </a>
+        <div>
+          <h2>Visit</h2>
+          <p>B1 Dragon City, Main Road</p>
+          <p>Oshikango, Ohangwena Region</p>
+          <p>P. O. Box 2418, Oshikango, Namibia</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <p>Cell: +264 81 398 0494</p>
+          <p>Email: info@talemorg.co.za</p>
+        </div>
+        <div>
+          <h2>Registration Number</h2>
+          <p>School: 008/MGOH/0.11OSHIKA/TPDC/13/13</p>
+          <p>NGO: WO448</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js?v=gallery-lightbox-nav"></script>
+    <script src="js/main.js?v=gallery-lightbox-nav"></script>
+  </body>
+</html>

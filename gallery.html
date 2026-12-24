@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Photo gallery of campus life, classrooms, birthdays, celebrations, and community visits at Talem Junior School."
+    />
+    <title>Gallery | Talem Junior School</title>
+    <link rel="icon" type="image/png" href="images/talem-logo-white.png" />
+    <link rel="stylesheet" href="css/styles.css?v=gallery-lightbox-nav" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__logo"
+            src="images/talem-logo-white.png"
+            alt="Talem Junior School logo"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Talem Junior School</span>
+            <span class="brand__tag">Building talents through education</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="siteNav" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="gallery.html" aria-current="page">Gallery</a>
+          <a href="events.html">Events</a>
+          <a href="registration.html">Registration</a>
+          <a class="button button--small" href="contact.html">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section
+        class="page-banner page-banner--photo"
+        style="background-image: url('images/webpages/gallery/class-outdoor.jpg')"
+      >
+        <div class="wrap">
+          <p class="eyebrow eyebrow--light">Gallery</p>
+          <h1>Life at school</h1>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="wrap">
+          <div
+            class="filters"
+            id="galleryFilters"
+            role="toolbar"
+            aria-label="Gallery filters"
+          >
+            <button class="filter is-active" type="button" data-filter="school">
+              School
+            </button>
+            <button class="filter" type="button" data-filter="classroom">
+              Classroom
+            </button>
+            <button class="filter" type="button" data-filter="learners">
+              Learners
+            </button>
+            <button class="filter" type="button" data-filter="Big feast">
+              Big feast
+            </button>
+            <button class="filter" type="button" data-filter="Cultural day">
+              Cultural day
+            </button>
+            <button class="filter" type="button" data-filter="Graduation">
+              Graduation
+            </button>
+            <button class="filter" type="button" data-filter="school trips">
+              School trips
+            </button>
+            <button class="filter" type="button" data-filter="spring day">
+              Spring day
+            </button>
+            <button class="filter" type="button" data-filter="health">
+              Health
+            </button>
+            <button class="filter" type="button" data-filter="birthdays">
+              Birthdays
+            </button>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged gallery photo"
+    >
+      <button class="lightbox__close" id="lightboxClose" type="button">
+        Close
+      </button>
+      <button
+        class="lightbox__arrow lightbox__arrow--prev"
+        id="lightboxPrev"
+        type="button"
+        aria-label="Previous photo"
+      >
+        ‹
+      </button>
+      <img class="lightbox__image" id="lightboxImage" alt="" />
+      <button
+        class="lightbox__arrow lightbox__arrow--next"
+        id="lightboxNext"
+        type="button"
+        aria-label="Next photo"
+      >
+        ›
+      </button>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__grid">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__logo"
+            src="images/talem-logo-white.png"
+            alt="Talem Junior School logo"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Talem Junior School</span>
+            <span class="brand__tag">Building talents through education</span>
+          </span>
+        </a>
+        <div>
+          <h2>Visit</h2>
+          <p>B1 Dragon City, Main Road</p>
+          <p>Oshikango, Ohangwena Region</p>
+          <p>P. O. Box 2418, Oshikango, Namibia</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <p>Cell: +264 81 398 0494</p>
+          <p>Email: info@talemorg.co.za</p>
+        </div>
+        <div>
+          <h2>Registration Number</h2>
+          <p>School: 008/MGOH/0.11OSHIKA/TPDC/13/13</p>
+          <p>NGO: WO448</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js?v=gallery-lightbox-nav"></script>
+    <script src="js/main.js?v=gallery-lightbox-nav"></script>
+  </body>
+</html>
