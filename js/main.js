@@ -12,7 +12,7 @@
 
   const data = window.TALEM_DATA || {};
   const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
+    "(prefers-reduced-motion: reduce)",
   ).matches;
 
   /**
@@ -73,7 +73,7 @@
           }
         });
       },
-      { threshold: 0.16 }
+      { threshold: 0.16 },
     );
 
     sections.forEach(function (section) {
@@ -227,9 +227,7 @@
    * IMG_20230908_102211 (...).jpg becomes 20230908102211.
    */
   function photoStamp(fileName) {
-    const match = String(fileName || "").match(
-      /(?:IMG_)?(\d{8})(?:_(\d{6}))?/
-    );
+    const match = String(fileName || "").match(/(?:IMG_)?(\d{8})(?:_(\d{6}))?/);
     if (!match) {
       return "";
     }
@@ -258,11 +256,9 @@
       ? eventItem.images
       : [];
 
-    return files
-      .filter(isImageFile)
-      .map(function (fileName) {
-        return folder + fileName;
-      });
+    return files.filter(isImageFile).map(function (fileName) {
+      return folder + fileName;
+    });
   }
 
   /**
@@ -691,7 +687,7 @@
       if (lightbox) {
         lightbox.setAttribute(
           "aria-label",
-          photo.alt || "Enlarged gallery photo"
+          photo.alt || "Enlarged gallery photo",
         );
       }
 
@@ -799,7 +795,9 @@
     const form = document.getElementById("contactForm");
     const success = document.getElementById("formSuccess");
     const formError = document.getElementById("formError");
-    const submitButton = form ? form.querySelector('button[type="submit"]') : null;
+    const submitButton = form
+      ? form.querySelector('button[type="submit"]')
+      : null;
 
     if (!form) {
       return;
@@ -811,14 +809,14 @@
       const name = form.name.value.trim();
       const email = form.email.value.trim();
       const phone = form.phone.value.trim();
-      const childAge = form.childAge.value;
+      const subject = form.subject.value;
       const message = form.message.value.trim();
       let valid = true;
 
       setError("name", "");
       setError("email", "");
       setError("phone", "");
-      setError("childAge", "");
+      setError("subject", "");
       setError("message", "");
       if (success) {
         success.hidden = true;
@@ -842,8 +840,8 @@
         valid = false;
       }
 
-      if (!childAge) {
-        setError("childAge", "Please choose a programme.");
+      if (!subject) {
+        setError("subject", "Please choose a subject.");
         valid = false;
       }
 
@@ -877,7 +875,7 @@
         if (!response.ok || !result || result.ok !== true) {
           throw new Error(
             (result && result.error) ||
-              "The enquiry could not be sent. Please call or email the school."
+              "The enquiry could not be sent. Please call or email the school.",
           );
         }
 

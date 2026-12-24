@@ -1,5 +1,21 @@
 # Changes
 
+## 2026-12-24 — Enquiry subject comes from the dropdown
+
+The Contact form now uses the Subject dropdown as the email subject. The old Programme dropdown is that Subject field, and it includes a new General Information choice. When a parent picks a subject, the school inbox shows that same subject on the email.
+
+### Files changed
+
+- [`contact.html`](contact.html) — The Programme dropdown is now labelled Subject. The first real option is General Information. The field name and id changed from `childAge` to `subject`.
+- [`js/main.js`](js/main.js) — The form now checks that a subject was chosen. The error text is “Please choose a subject.”
+- [`send-enquiry.php`](send-enquiry.php) — The server accepts the subject codes, including `general`. The chosen subject label is used as the email subject, and it is also written in the email body.
+- [`index.html`](index.html), [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Script links use `?v=enquiry-subject-dropdown` so the browser loads the updated `main.js`.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+The school needs a subject on each enquiry email. A separate typed subject box was not needed, because the dropdown already says what the enquiry is about. General Information covers questions that are not about one programme.
+
 ## 2026-12-24 — Third Term folder order and gallery full-view arrows
 
 The Events page now follows the new Third Term folder order: School trips, then Spring day, then Graduation. In the Gallery, opening a photo shows previous and next arrows so you can move through the photos in that same filter without closing the full view.

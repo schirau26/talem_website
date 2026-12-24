@@ -64,10 +64,12 @@ if (posted("website") !== "") {
 $name = posted("name");
 $email = posted("email");
 $phone = posted("phone");
-$childAge = posted("childAge");
+$subject = posted("subject");
 $message = posted("message");
 
-$programmes = [
+// The dropdown value is a short code. The label is what the school sees.
+$subjects = [
+    "general" => "General Information",
     "nursery" => "Nursery, ages 0-2",
     "kindergarten" => "Kindergarten, ages 2-4",
     "preschool" => "Pre-school, ages 5-6",
@@ -86,25 +88,24 @@ if (strlen($phone) < 7) {
     reply(false, "Please enter a phone number.", 400);
 }
 
-if (!isset($programmes[$childAge])) {
-    reply(false, "Please choose a programme.", 400);
+if (!isset($subjects[$subject])) {
+    reply(false, "Please choose a subject.", 400);
 }
 
 if (strlen($message) < 10) {
     reply(false, "Please write a short message.", 400);
 }
 
-$safeName = safeHeaderValue($name);
 $safeEmail = safeHeaderValue($email);
-$programmeLabel = $programmes[$childAge];
+$subjectLabel = $subjects[$subject];
+$safeSubject = safeHeaderValue($subjectLabel);
 
-$subject = "Website enquiry from " . $safeName;
 $body =
     "A parent or guardian sent an enquiry from the Talem Junior School website.\n\n" .
     "Name: " . $name . "\n" .
     "Email: " . $email . "\n" .
     "Phone: " . $phone . "\n" .
-    "Programme: " . $programmeLabel . "\n\n" .
+    "Subject: " . $subjectLabel . "\n\n" .
     "Message:\n" . $message . "\n";
 
 $headers = [
@@ -115,7 +116,7 @@ $headers = [
     "X-Mailer: PHP/" . phpversion(),
 ];
 
-$sent = mail($schoolInbox, $subject, $body, implode("\r\n", $headers));
+$sent = mail($schoolInbox, $safeSubject, $body, implode("\r\n", $headers));
 
 if (!$sent) {
     reply(false, "The enquiry could not be sent. Please call or email the school.", 500);
