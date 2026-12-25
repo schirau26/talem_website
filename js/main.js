@@ -73,12 +73,37 @@
           }
         });
       },
-      { threshold: 0.16 },
+      // A tall gallery can fill more than the screen. A high threshold
+      // would then never fire, and the photos would stay hidden.
+      { threshold: 0 },
     );
 
     sections.forEach(function (section) {
       observer.observe(section);
     });
+  }
+
+  /**
+   * Turn a slide title into safe HTML.
+   * A newline in the data becomes a line break.
+   * If there are two lines, the first line is wrapped so CSS can style it
+   * separately. Example: "Welcome to" can use Lobster, while
+   * "Talem Junior School" keeps the normal heading font.
+   */
+  function renderSlideTitle(title) {
+    const safe = escapeHtml(title);
+    const lines = safe.split("\n");
+
+    if (lines.length < 2) {
+      return safe;
+    }
+
+    return (
+      '<span class="hero-slide__title-lead">' +
+      lines[0] +
+      "</span><br>" +
+      lines.slice(1).join("<br>")
+    );
   }
 
   function initSlider() {
@@ -105,14 +130,19 @@
           escapeHtml(encodePath(slide.image)) +
           '" alt="' +
           escapeHtml(slide.alt) +
-          '" />' +
+          '"' +
+          // The first slide is on screen straight away. Later slides can wait.
+          (index === 0
+            ? ' fetchpriority="high"'
+            : ' loading="lazy"') +
+          ' decoding="async" />' +
           '<div class="hero-slide__overlay"></div>' +
           '<div class="hero-slide__content">' +
           '<p class="eyebrow eyebrow--light">' +
           escapeHtml(slide.eyebrow) +
           "</p>" +
           "<h1>" +
-          escapeHtml(slide.title) +
+          renderSlideTitle(slide.title) +
           "</h1>" +
           "<p>" +
           escapeHtml(slide.text) +
@@ -323,7 +353,10 @@
           escapeHtml(eventItem.title) +
           " photo " +
           (index + 1) +
-          '" />' +
+          '"' +
+          // Only the first photo of each event card needs to load immediately.
+          (index === 0 ? "" : ' loading="lazy"') +
+          ' decoding="async" />' +
           "</figure>"
         );
       })
@@ -623,6 +656,21 @@
     return "";
   }
 
+  /**
+   * Gallery grid photos use a smaller copy so the page can load quickly.
+   * "images/gallery/school/school-front.jpg"
+   * becomes "images/thumbs/gallery/school/school-front.jpg".
+   * The gallery grid then falls back to the full photo if the thumbnail fails.
+   */
+  function galleryThumb(imagePath) {
+    const path = String(imagePath || "");
+    const prefix = "images/gallery/";
+    if (path.indexOf(prefix) !== 0) {
+      return path;
+    }
+    return "images/thumbs/gallery/" + path.slice(prefix.length);
+  }
+
   function initGallery() {
     const grid = document.getElementById("galleryGrid");
     const filters = document.getElementById("galleryFilters");
@@ -655,16 +703,29 @@
             escapeHtml(photo.alt) +
             '">' +
             '<img src="' +
-            escapeHtml(encodePath(photo.image)) +
+            escapeHtml(encodePath(galleryThumb(photo.image))) +
             '" alt="' +
             escapeHtml(photo.alt) +
-            '" loading="lazy" />' +
+            '" loading="lazy" decoding="async" />' +
             "</button>"
           );
         })
         .join("");
 
       grid.querySelectorAll(".gallery-item").forEach(function (button, index) {
+        const image = button.querySelector("img");
+        const photo = visiblePhotos[index];
+
+        // If a thumbnail is missing, fall back to the full photo.
+        if (image && photo) {
+          image.addEventListener("error", function () {
+            const fullSrc = encodePath(photo.image);
+            if (image.getAttribute("src") !== fullSrc) {
+              image.src = fullSrc;
+            }
+          });
+        }
+
         button.addEventListener("click", function () {
           openLightbox(index);
         });

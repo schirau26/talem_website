@@ -10,7 +10,18 @@
     />
     <title>Home | Talem Junior School</title>
     <link rel="icon" type="image/png" href="images/talem-logo-white.png" />
-    <link rel="stylesheet" href="css/styles.css?v=gallery-lightbox-nav" />
+    <link
+      rel="preload"
+      as="image"
+      href="images/webpages/index/class-outdoor.jpg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=welcome-lobster" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -102,6 +113,8 @@
             class="split__image"
             src="images/webpages/index/class-group-teacher.jpg"
             alt="Talem Junior School class photo with children in uniform and their teacher"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </section>
@@ -136,6 +149,8 @@
               <img
                 src="images/webpages/index/easter-toddler.jpg"
                 alt="A toddler playing with a shape-sorting toy in the classroom"
+                loading="lazy"
+                decoding="async"
               />
               <div class="card__body">
                 <h3>Nursery</h3>
@@ -150,6 +165,8 @@
               <img
                 src="images/webpages/index/easter-beads.jpg"
                 alt="A child threading colourful beads at a classroom table"
+                loading="lazy"
+                decoding="async"
               />
               <div class="card__body">
                 <h3>Early Childhood Development</h3>
@@ -164,6 +181,8 @@
               <img
                 src="images/webpages/index/classroom-colouring.jpg"
                 alt="Pre-school children colouring at classroom tables"
+                loading="lazy"
+                decoding="async"
               />
               <div class="card__body">
                 <h3>Pre-primary</h3>
@@ -273,6 +292,8 @@
             class="brand__logo"
             src="images/talem-logo-white.png"
             alt="Talem Junior School logo"
+            loading="lazy"
+            decoding="async"
           />
           <span class="brand__text">
             <span class="brand__name">Talem Junior School</span>
@@ -298,7 +319,7 @@
       </div>
     </footer>
 
-    <script src="js/data.js?v=gallery-images-refresh"></script>
-    <script src="js/main.js?v=enquiry-subject-dropdown"></script>
+    <script src="js/data.js?v=fast-images"></script>
+    <script src="js/main.js?v=welcome-lobster"></script>
   </body>
 </html>

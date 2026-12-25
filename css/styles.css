@@ -710,6 +710,12 @@ p {
   font-size: clamp(2rem, 5vw, 3.6rem);
 }
 
+/* First slide, first line only: "Welcome to". */
+.hero-slide[data-index="0"] .hero-slide__title-lead {
+  font-family: "Lobster", cursive;
+  font-weight: 400;
+}
+
 .hero-slider__arrow {
   position: absolute;
   top: 50%;

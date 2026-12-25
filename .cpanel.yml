@@ -17,6 +17,7 @@ deployment:
     - /bin/cp registration.html $DEPLOYPATH
     - /bin/cp contact.html $DEPLOYPATH
     - /bin/cp send-enquiry.php $DEPLOYPATH
+    - /bin/cp .htaccess $DEPLOYPATH
     - /bin/cp -R css/. $DEPLOYPATH/css/
     - /bin/cp -R js/. $DEPLOYPATH/js/
     - /bin/cp -R images/. $DEPLOYPATH/images/

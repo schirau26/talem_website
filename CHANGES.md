@@ -1,5 +1,70 @@
 # Changes
 
+## 2026-12-25 — Only “Welcome to” uses Lobster
+
+The first home-page slide heading still reads **Welcome to / Talem Junior School**. Only the first line, **Welcome to**, uses the Lobster font. **Talem Junior School** keeps the site’s regular heading font.
+
+### Files changed
+
+- [`js/main.js`](js/main.js) — When a slide title has a line break, the first line is wrapped in `<span class="hero-slide__title-lead">`. The title text is still escaped before that HTML is added.
+- [`css/styles.css`](css/styles.css) — Lobster now applies to `.hero-slide__title-lead` on the first slide, not to the whole `h1`.
+- [`index.html`](index.html), [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Stylesheet and `main.js` links use `?v=welcome-lobster` so the browser loads the updated files.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+[`js/data.js`](js/data.js) only stores the heading text: `"Welcome to\nTalem Junior School"`. Font choice belongs in CSS. The earlier rule put Lobster on the entire first-slide heading, including the school name. Wrapping only the first line lets “Welcome to” keep the display style without changing “Talem Junior School”.
+
+## 2026-12-25 — Images load faster
+
+Photos were camera-sized files, so pages such as Gallery had to download tens of megabytes before the pictures appeared. The photos are now resized and compressed, the Gallery grid uses small thumbnails, and the server is told to cache images in the browser.
+
+### Files changed
+
+- [`images/`](images/) — JPEG photos were resized and compressed. Webpage and event photos are at most 1600px on the longest side. Gallery photos used in the lightbox are at most 1920px. The logo [`images/talem-logo-white.png`](images/talem-logo-white.png) was reduced to 192px, which is enough for the header and footer.
+- [`images/thumbs/gallery/`](images/thumbs/gallery/) — New folder of Gallery thumbnails, at most 800px on the longest side. The folder and file names match [`images/gallery/`](images/gallery/).
+- [`scripts/optimize-images.py`](scripts/optimize-images.py) — Script that resizes photos and rebuilds the thumbnails. Run `python3 scripts/optimize-images.py` from the project root after adding new photos.
+- [`js/main.js`](js/main.js) — The Gallery grid now loads thumbnails. Clicking a photo still opens the full image in the lightbox. Later hero slides and later event photos wait until they are needed. If a thumbnail is missing, the grid falls back to the full photo. The fade-in animation now starts as soon as any part of a section is on screen, so a tall Gallery grid is not left invisible.
+- [`index.html`](index.html) — Preloads the first hero photo. Below-the-fold photos and the footer logo use `loading="lazy"`. Stylesheet and script links use `?v=fast-images`.
+- [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Below-the-fold photos and footer logos use `loading="lazy"`. Stylesheet and script links use `?v=fast-images`.
+- [`.htaccess`](.htaccess) — Asks the browser to cache images for a year, and compresses HTML, CSS, and JS. Photo files are already compressed, so they are not gzipped.
+- [`.cpanel.yml`](.cpanel.yml) — Copies `.htaccess` to `public_html` during deploy.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+A Gallery thumbnail is only about 14rem tall, but the page was downloading the original 4–5 MB photo for each one. Smaller files mean the server sends less data, so pictures appear sooner. Thumbnails keep the grid light, while the lightbox still shows a larger photo. Caching helps return visits, because the browser can reuse photos it already downloaded. The Gallery grid is now taller than the screen, so the old fade-in rule could leave the photos hidden. Revealing a section as soon as any part of it is visible keeps the Gallery usable.
+
+## 2026-12-25 — First hero heading uses Lobster
+
+The first home-page slide heading, **Welcome to / Talem Junior School**, now uses the Lobster font. The other slide headings keep the site’s regular font.
+
+### Files changed
+
+- [`index.html`](index.html) — Loads the Lobster font from Google Fonts. The stylesheet link uses `?v=hero-lobster-title`.
+- [`css/styles.css`](css/styles.css) — The first slide heading uses `font-family: "Lobster", cursive` and a normal weight, because Lobster is a regular-weight display font.
+- [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Stylesheet links use `?v=hero-lobster-title` so the browser loads the updated CSS.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+The welcome heading needed a distinct display style. Font choice belongs in CSS, not in [`js/data.js`](js/data.js), because that file only stores the heading text.
+
+## 2026-12-25 — Hero heading breaks after “Welcome to”
+
+The first home-page slide heading now shows **Welcome to** on one line and **Talem Junior School** on the next line.
+
+### Files changed
+
+- [`js/data.js`](js/data.js) — The first slide title is now `"Welcome to\nTalem Junior School"`. The `\n` is a newline in the data string.
+- [`js/main.js`](js/main.js) — The slider still escapes the title, then turns each newline into a `<br>` so the heading can wrap where the data asks.
+- [`index.html`](index.html), [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Script links use `?v=hero-title-linebreak` so the browser loads the updated `data.js` and `main.js`.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+The hero heading was one long line. A line break after “Welcome to” makes the school name easier to read. Putting `<br>` straight into the title would not work, because `escapeHtml()` turns HTML into plain text. The newline is escaped first, then converted into a real line break.
+
 ## 2026-12-25 — Gallery now shows the updated photo folders
 
 The Gallery page now lists every photo currently stored in `images/gallery`. Each filter shows the full set for that folder, including the newly added classroom, learner, campus, celebration, trip, health, and birthday pictures. The Big feast filter now matches the renamed `big feast` folder.

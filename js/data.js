@@ -11,7 +11,7 @@ window.TALEM_DATA = {
       image: "images/webpages/index/class-outdoor.jpg",
       alt: "Talem Junior School children and teachers gathered outdoors in school uniform",
       eyebrow: "Early Childhood Development in Oshikango",
-      title: "Welcome to Talem Junior School",
+      title: "Welcome to\nTalem Junior School",
       text: "A registered ECD centre building talents through education since January 2013.",
     },
     {
