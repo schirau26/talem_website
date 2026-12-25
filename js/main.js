@@ -202,7 +202,7 @@
 
   /**
    * Encode each part of a path so folder names with spaces still load.
-   * Example: "Big feast" becomes "Big%20feast".
+   * Example: "big feast" becomes "big%20feast".
    */
   function encodePath(path) {
     return String(path || "")

@@ -1,5 +1,21 @@
 # Changes
 
+## 2026-12-25 — Gallery now shows the updated photo folders
+
+The Gallery page now lists every photo currently stored in `images/gallery`. Each filter shows the full set for that folder, including the newly added classroom, learner, campus, celebration, trip, health, and birthday pictures. The Big feast filter now matches the renamed `big feast` folder.
+
+### Files changed
+
+- [`js/data.js`](js/data.js) — The gallery list grew from 51 photos to 416. Each entry still has a path and alt text. Older photos keep their original descriptions. New photos use a folder description plus a photo number. Big feast paths now use `images/gallery/big feast/`.
+- [`gallery.html`](gallery.html) — The Big feast button now uses `data-filter="big feast"`, which is the real folder name. The button label still reads Big feast.
+- [`js/main.js`](js/main.js) — The path-encoding comment now uses the lowercase `big feast` folder name. The gallery still reads the folder from each photo path.
+- [`index.html`](index.html), [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Script links use `?v=gallery-images-refresh` so the browser loads the updated `data.js`.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+The photo folders were filled with many more pictures, but the site still listed only the old short set. The gallery filter also still looked for `Big feast`, while the folder on disk is now `big feast`. Folder names are the filters, so the button and the paths have to use the same spelling.
+
 ## 2026-12-24 — Enquiry subject comes from the dropdown
 
 The Contact form now uses the Subject dropdown as the email subject. The old Programme dropdown is that Subject field, and it includes a new General Information choice. When a parent picks a subject, the school inbox shows that same subject on the email.
