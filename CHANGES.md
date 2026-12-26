@@ -1,5 +1,32 @@
 # Changes
 
+## 2026-12-25 — Footer information icons
+
+The footer Visit, Contact, and Registration details now show a small icon beside each line. The icons are inline SVG drawings, so the site does not need an extra icon library.
+
+### Files changed
+
+- [`index.html`](index.html), [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Each footer information line now uses `site-footer__item` with an icon: map pin for the street and region, envelope for the postal address and email, phone for the cell number, Facebook mark for the Facebook link, and a document icon for the registration numbers. Stylesheet links use `?v=footer-icons`.
+- [`css/styles.css`](css/styles.css) — Added `.site-footer__item` and `.site-footer__icon` so the icon and text sit on one row.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+The footer text was plain. Icons make the address, phone, email, Facebook, and registration lines easier to scan. The icons are marked `aria-hidden="true"` because the text next to them already names the information.
+
+## 2026-12-25 — Footer Facebook link
+
+The footer Contact column now includes a Facebook link under the email address. The link opens the school’s Facebook page in a new tab.
+
+### Files changed
+
+- [`index.html`](index.html), [`about.html`](about.html), [`programmes.html`](programmes.html), [`gallery.html`](gallery.html), [`events.html`](events.html), [`registration.html`](registration.html), [`contact.html`](contact.html) — Added `<a href="https://www.facebook.com/talemjuniorschool/">Facebook</a>` under `Email: info@talemorg.co.za` in the footer.
+- [`CHANGES.md`](CHANGES.md) — Recorded this update.
+
+### Why
+
+The footer already lists the school cell number and email. Adding Facebook there gives families another way to find school news, and every page uses the same footer.
+
 ## 2026-12-25 — Only “Welcome to” uses Lobster
 
 The first home-page slide heading still reads **Welcome to / Talem Junior School**. Only the first line, **Welcome to**, uses the Lobster font. **Talem Junior School** keeps the site’s regular heading font.
